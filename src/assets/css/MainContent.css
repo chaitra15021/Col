@@ -1,0 +1,252 @@
+.main-content {
+  display: flex;
+  flex: 1;
+  background-color: #f5f5f5; /* Light grey background */
+  padding-top: 20px; /* Space from navbar */
+}
+
+.sidebar {
+  width: 200px; /* Fixed width for sidebar */
+  padding: 20px 30px;
+  border-right: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  color: #333;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin-top: 0;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.sidebar-menu li {
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.search-box-sidebar {
+  display: flex;
+  align-items: center;
+  background-color: #ebebeb; /* Lighter grey for search box */
+  padding: 8px 10px;
+  border-radius: 5px;
+}
+
+.search-icon-sidebar {
+  font-size: 18px;
+  color: #666;
+  margin-right: 8px;
+}
+
+.search-input-sidebar {
+  border: none;
+  background: none;
+  outline: none;
+  flex-grow: 1;
+  font-size: 14px;
+  color: #333;
+}
+
+.search-input-sidebar::placeholder {
+  color: #666;
+}
+
+.content-area {
+  flex-grow: 1;
+  display: flex;
+  padding: 20px;
+  gap: 30px; /* Space between the text section and product images */
+}
+
+.new-collection-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 50px; /* Indent the text */
+  position: relative; /* For arrow positioning */
+}
+
+.new-collection-title {
+  font-size: 4em; /* Large font size */
+  font-weight: 900;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: #333;
+}
+
+.new-collection-subtitle,
+.new-collection-year {
+  font-size: 1.5em;
+  margin: 5px 0;
+  color: #666;
+  font-weight: 300;
+}
+
+.go-to-shop-button {
+  background-color: black;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 30px;
+  transition: background-color 0.3s ease;
+}
+
+.go-to-shop-button:hover {
+  background-color: #333;
+}
+
+.go-to-shop-button .arrow-icon {
+  margin-left: 10px;
+  font-size: 18px;
+}
+
+.collection-navigation {
+  position: absolute;
+  bottom: 20px;
+  left: 50px;
+  display: flex;
+  gap: 15px;
+}
+
+.nav-arrow {
+  font-size: 30px;
+  color: #333;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  padding: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.nav-arrow:hover {
+  background-color: #e0e0e0;
+}
+
+.product-display {
+  display: flex;
+  gap: 20px;
+  align-items: center; /* Vertically align products if they have different heights */
+}
+
+.product-card {
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 400px; /* Fixed height for product images */
+  object-fit: cover;
+  display: block;
+}
+
+/* Responsive adjustments for MainContent */
+@media (max-width: 1024px) {
+  .main-content {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #eee;
+    padding: 15px 20px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sidebar-menu {
+    display: flex;
+    margin-bottom: 0;
+    gap: 20px;
+  }
+
+  .search-box-sidebar {
+    width: auto;
+    flex-grow: 0;
+  }
+
+  .content-area {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .new-collection-section {
+    padding-left: 0;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .new-collection-title {
+    font-size: 3em;
+  }
+
+  .new-collection-subtitle,
+  .new-collection-year {
+    font-size: 1.2em;
+  }
+
+  .collection-navigation {
+    position: static;
+    margin-top: 20px;
+    justify-content: center;
+  }
+
+  .product-display {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .product-card {
+    width: 80%; /* Adjust width for mobile */
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .new-collection-title {
+    font-size: 2.5em;
+  }
+
+  .sidebar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .sidebar-menu {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 15px;
+  }
+
+  .search-box-sidebar {
+    width: 90%;
+    max-width: 300px;
+  }
+
+  .product-card img {
+    height: 300px;
+  }
+}
